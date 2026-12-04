@@ -45,6 +45,21 @@ The script installs the backend and frontend dependencies, builds the web page a
 
 For frontend work with hot reload, keep the backend running and use `cd src/frontend && npm run dev` in another terminal.
 
+### 中文
+
+需要 Apple Silicon 的 Mac，先装好 `uv`、Node 和 `ffmpeg`（`brew install uv node ffmpeg`），首次运行要联网下载几 GB 模型。
+
+```bash
+git clone https://github.com/Kejunfang/guitar-tab.git
+cd guitar-tab
+src/scripts/dev.sh              # 打开 http://127.0.0.1:8000
+PORT=8010 src/scripts/dev.sh    # 换端口
+```
+
+脚本会自动安装前后端依赖、构建网页并启动服务。第一次启动要几分钟（构建和下载模型），之后很快。
+
+改前端时可以用热更新：后端照常运行，另开终端 `cd src/frontend && npm run dev`。
+
 ## Test
 
 ```bash
