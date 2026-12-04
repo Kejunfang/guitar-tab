@@ -26,16 +26,22 @@ Automatic recognition is not perfect. The chord model reports roughly 78–83% a
 | Links | `yt-dlp` (YouTube and Bilibili domains only) |
 | Diagrams | `chords-db`, `svguitar` |
 
-The models run on Apple Silicon through MLX. It was developed and tested on an M4 with 16 GB, and the first run downloads a few GB of model weights.
+## Requirements
+
+- A Mac with Apple Silicon (M1 or later). Vocal separation and lyric transcription use MLX, so Intel Macs, Windows and Linux are not supported. It was tested on an M4 with 16 GB.
+- [`uv`](https://docs.astral.sh/uv/), Node.js and `ffmpeg`. With Homebrew: `brew install uv node ffmpeg`.
+- An internet connection on the first run. The models (a few GB) are downloaded then and cached.
 
 ## Run it
 
-Requires `uv`, Node, and `ffmpeg`.
-
 ```bash
+git clone https://github.com/Kejunfang/guitar-tab.git
+cd guitar-tab
 src/scripts/dev.sh              # opens http://127.0.0.1:8000
 PORT=8010 src/scripts/dev.sh    # use another port
 ```
+
+The script installs the backend and frontend dependencies, builds the web page and starts the server. The first start takes a few minutes because of the build and the model downloads. Later starts are quick.
 
 For frontend work with hot reload, keep the backend running and use `cd src/frontend && npm run dev` in another terminal.
 
