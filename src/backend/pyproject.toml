@@ -1,0 +1,30 @@
+[project]
+name = "guitar-tab-backend"
+version = "0.1.0"
+description = "Local audio analysis service for the guitar chord sheet app"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "python-multipart",
+    "yt-dlp[default]",
+    "lv-chordia @ git+https://github.com/openmirlab/lv-chordia.git@d8ab9ac99bce081bb79065d717f96e2c3b2099c8",
+    "beat-this",
+    "soundfile",
+    "demucs-mlx",
+    "mlx>=0.32.4,<0.33",
+    "mlx-whisper",
+    "opencc-python-reimplemented>=0.1.7",
+]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+# Only for src/scripts/spike.py, which compared a second forced aligner.
+spike = ["mlx-audio", "nagisa", "soynlp"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
